@@ -1,0 +1,22 @@
+{
+  "name": "tinder-dev-backend",
+  "version": "1.0.0",
+  "description": "This is a node js application",
+  "main": "src/index.js",
+  "scripts": {
+"start": "src/index.js",
+"dev":"nodemon src/index.js"
+  },
+  "keywords": [
+    "Node",
+    "JS",
+    "Express",
+    "JS"
+  ],
+  "author": "Suneet Panigrahi",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
