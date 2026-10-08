@@ -1,57 +1,83 @@
 const express = require("express");
+    const bcrypt = require("bcrypt");
+const User = require("./models/user.js");
+
 const { adminAuth } = require("./middlewares/auth.js");
+const { connectDB } = require("./config/database.js");
+const { validateSignUpRequestData, validateLoginRequestData } = require("./utils/validation.js");
 
 const app = express();
+app.use(express.json());
 
-// app.use("/tes+t",(req,res)=>{
-//     // console.log("QUERY",req.query);
-//     // console.log("PARAMS",req.params);
-    
-//     res.send("This is the test page")
-// })
+const PORT = process.env.PORT;
+const saltRounds = 10;
 
-// app.use("/", (req,res,next)=>{
-//     // res.send("Welcome to the home screen!")
-//     console.log("Run First!");
-//      next()
-    
-// })
+app.post("/signup", async (req, res) => {
+  try {
+    //Validation of the request
+    validateSignUpRequestData(req);
 
-app.use("/user", (req,res,next)=>{
-    // res.send("Welcome to the home screen!")
-    console.log("Run Second!");
-    next()
-    
-})
-app.use("/user", (req,res,next)=>{
-     res.send("Welcome to the home screen!")
-    console.log("Run Third!");
-    // next()
-    
-})
+    const { firstName, lastName, emailId, password, age, gender } = req.body;
 
-app.use("/admin",adminAuth)
+    //Encrypt the password
+    const bcryptedPassword = await bcrypt.hash(password, saltRounds);
 
-app.get("/admin/getAllData",(req,res)=>{
-    // try {
-    //     // res.send("Sent All Data")
-        throw error("jasd")
-    // } catch (error) {
-    //     res.status(500).send("Something went wrong!")
-    // }
-})
+    //Creating new instance of the user model
+    const user = new User({
+      firstName,
+      lastName,
+      emailId,
+      password: bcryptedPassword,
+      age,
+      gender,
+    });
 
+    await user.save();
+    res.send("Signed Up Successfully!");
+  } catch (err) {
+    res.status(400).send("Error creating user account: " + err.message);
+  }
+});
 
-app.use("/",(err,req,res,next)=>{
-    if(err){
-
-        res.status(500).send("Bhaari Mistake!")
+app.post("/login", async (req, res) => {
+  try {
+      validateLoginRequestData(req)
+    const { emailId, password } = req.body;
+    //Validation of the request
+    const user = await User.findOne({ emailId });
+    if (!user) {
+      throw new Error("Invalid credentials!");
     }
-})
-
-let port = 7777;
-
-app.listen(port,()=>{
-    console.log("Server has started!");
+    const isPasswordValid = await user.validatePassword(password);
+    if (isPasswordValid) {
+      const token = await user.getJWT();
+      res.cookie("token", token, {
+        expires: new Date(Date.now() + 8 * 3600000),
+      });
+      res.send(user);
+    } else {
+      throw new Error("Invalid credentials!");
+    }
+  } catch (error) {
+    console.log("lksadjlkas");
     
-})
+    res.status(400).send("Error logging in to user account: " + error.message);
+  }
+});
+
+//handle overall errors
+app.use("/", (error, req, res, next) => {
+  if (error) {
+    res.status(500).send("Something Went Wrong!");
+  }
+});
+
+connectDB()
+  .then(() => {
+    console.log("DATABASE CONNECTED");
+
+    app.listen(PORT, () => {
+      console.log(`Server has started on port ${PORT}`);
+    });
+  })
+  .catch((err) => console.log(err.message ?? "ERROR CONNECTING TO DATABASE"));

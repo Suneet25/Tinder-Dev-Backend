@@ -4,8 +4,8 @@
   "description": "This is a node js application",
   "main": "src/index.js",
   "scripts": {
-"start": "src/index.js",
-"dev":"nodemon src/index.js"
+    "start": "node --env-file=.env src/index.js",
+    "dev": "nodemon --exec \"node --env-file=.env\" src/index.js"
   },
   "keywords": [
     "Node",
@@ -16,7 +16,12 @@
   "author": "Suneet Panigrahi",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.5",
     "express": "^5.2.1",
-    "nodemon": "^3.1.14"
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.3",
+    "nodemon": "^3.1.14",
+    "validator": "^13.15.35"
   }
 }
