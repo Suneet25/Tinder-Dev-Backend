@@ -1,10 +1,13 @@
 const express = require("express");
-    const bcrypt = require("bcrypt");
+const bcrypt = require("bcrypt");
 const User = require("./models/user.js");
 
 const { adminAuth } = require("./middlewares/auth.js");
 const { connectDB } = require("./config/database.js");
-const { validateSignUpRequestData, validateLoginRequestData } = require("./utils/validation.js");
+const {
+  validateSignUpRequestData,
+  validateLoginRequestData,
+} = require("./utils/validation.js");
 
 const app = express();
 app.use(express.json());
@@ -41,7 +44,7 @@ app.post("/signup", async (req, res) => {
 
 app.post("/login", async (req, res) => {
   try {
-      validateLoginRequestData(req)
+    validateLoginRequestData(req);
     const { emailId, password } = req.body;
     //Validation of the request
     const user = await User.findOne({ emailId });
@@ -60,9 +63,17 @@ app.post("/login", async (req, res) => {
     }
   } catch (error) {
     console.log("lksadjlkas");
-    
+
     res.status(400).send("Error logging in to user account: " + error.message);
   }
+});
+
+app.post("/logout", async (req, res) => {
+  try {
+    res.cookie("token", null, {
+      expires: new Date(Date.now()),
+    });
+  } catch (error) {}
 });
 
 //handle overall errors
