@@ -23,7 +23,20 @@ const validateLoginRequestData = (req) => {
     throw new Error("Please enter email");
   }
 };
+
+const validateProfileEditData = (req) => {
+          const editableUserData = ["firstName","lastName","age","gender","hobbies","emailId"];
+   
+
+          const isEditable =  Object.keys(req.body)?.every((key)=>editableUserData?.includes?.(key))
+
+          return isEditable
+
+}
+
 module.exports = {
   validateSignUpRequestData,
   validateLoginRequestData,
+  validateProfileEditData
 };
+

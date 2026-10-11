@@ -1,11 +1,21 @@
- function adminAuth (req,res,next){
-    let token = "xyz";
-    if("xyz"===token){
-        next()
-    }else{
-     res.status(401).send("Not Authorized")
+
+const jwt = require("jsonwebtoken");
+const User = require("../models/user")
+ async function userAuth (req,res,next){
+    try {
+        
+        let {token} = await req.cookies;
+        if(!token) return res.status(400).send("Token is invalid!!")
+        const {_id} = jwt.verify(token,process.env.JWT_PRIVATE_KEY) ;
+        const user = await User.findOne({_id})
+        if(!!user){            
+            req.user = user;
+            next()
+        }
+    } catch (error) {
+         res.status(401).send("Not Authorized")
     }
 
 }
 
-module.exports = {adminAuth}
+module.exports = {userAuth}

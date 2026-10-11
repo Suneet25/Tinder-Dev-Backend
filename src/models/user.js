@@ -33,6 +33,7 @@ const userSchema = new Schema(
     },
     age: {type:Number,min:18},
     gender: String,
+    hobbies:{type:[String],default:[]}
   },
   { timestamps: true },
 );
