@@ -6,7 +6,7 @@ const { Schema } = mongoose;
 
 const userSchema = new Schema(
   {
-    firstName: {type:String,required:true,trim:true,minLength:4,maxLength:50},
+    firstName: {type:String,required:true,trim:true,index:true,minLength:4,maxLength:50},
     lastName: String,
     emailId: {
       type: String,

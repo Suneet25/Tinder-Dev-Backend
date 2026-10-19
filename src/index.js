@@ -2,13 +2,17 @@ const express = require("express");
 const authRouter = require("./routes/authRouter.js")
 const profileRouter = require("./routes/profileRouter.js");
 const { connectDB } = require("./config/database.js");
-const cookieParser = require("cookie-parser")
+const cookieParser = require("cookie-parser");
+const requestRouter = require("./routes/requestRouter.js");
+const userRouter = require("./routes/userRouter.js");
 
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(authRouter);
 app.use(profileRouter);
+app.use(requestRouter);
+app.use(userRouter);
 
 const PORT = process.env.PORT;
 
