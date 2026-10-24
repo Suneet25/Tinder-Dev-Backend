@@ -3,6 +3,7 @@ const validator = require("validator");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const { Schema } = mongoose;
+const JWT_PRIVATE_KEY = "SUNEET@45";
 
 const userSchema = new Schema(
   {
@@ -40,7 +41,7 @@ const userSchema = new Schema(
 
 userSchema.methods.getJWT = async function () {
   const user = this;
-  const token = await jwt.sign({ _id:user._id }, process.env.JWT_PRIVATE_KEY , { expiresIn:"8d" });
+  const token = await jwt.sign({ _id:user._id }, JWT_PRIVATE_KEY , { expiresIn:"8d" });
    return token;
 }
 
