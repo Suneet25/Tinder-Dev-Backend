@@ -7,7 +7,7 @@ const JWT_PRIVATE_KEY = "SUNEET@45";
     try {
         
         let {token} = await req.cookies;
-        if(!token) return res.status(400).send("Token is invalid!!")
+        if(!token) return res.status(401).send("Please Login!")
         const {_id} = jwt.verify(token,JWT_PRIVATE_KEY) ;
         const user = await User.findOne({_id})
         if(!!user){            
