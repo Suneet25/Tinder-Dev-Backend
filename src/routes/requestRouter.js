@@ -3,6 +3,7 @@ const { userAuth } = require("../middlewares/auth");
 const ConnectionRequest = require("../models/connectionRequest");
 const User = require("../models/user");
 const { Connection } = require("mongoose");
+const sendEmail = require("../utils/sesEmail")
 
 const requestRouter = express.Router();
 
@@ -50,6 +51,8 @@ requestRouter.post(
       });
 
       const data = await connectionRequest.save();
+const emailSent = await sendEmail.run()
+console.log("lkasjdlkasd",emailSent);
 
       res.json({ message: "Request Sent successfully!", data });
     } catch (error) {

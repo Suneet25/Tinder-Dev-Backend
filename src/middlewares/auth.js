@@ -1,7 +1,7 @@
 
 const jwt = require("jsonwebtoken");
 const User = require("../models/user")
-const JWT_PRIVATE_KEY = "SUNEET@45";
+const JWT_PRIVATE_KEY = process.env.JWT_PRIVATE_KEY;
 
  async function userAuth (req,res,next){
     try {

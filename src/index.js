@@ -6,6 +6,7 @@ const profileRouter = require("./routes/profileRouter.js");
 const cookieParser = require("cookie-parser");
 const requestRouter = require("./routes/requestRouter.js");
 const userRouter = require("./routes/userRouter.js");
+require('dotenv').config()
 
 const app = express();
 app.use(express.json());
@@ -19,7 +20,7 @@ app.use(cors({
    credentials:true
 }));
 
-const PORT = 7777;
+const PORT = process.env.PORT;
 
 
 //handle overall errors

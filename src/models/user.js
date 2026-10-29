@@ -3,7 +3,7 @@ const validator = require("validator");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const { Schema } = mongoose;
-const JWT_PRIVATE_KEY = "SUNEET@45";
+const JWT_PRIVATE_KEY = process.env.JWT_PRIVATE_KEY;
 
 const userSchema = new Schema(
   {

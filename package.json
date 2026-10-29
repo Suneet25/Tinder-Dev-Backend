@@ -16,6 +16,7 @@
   "author": "Suneet Panigrahi",
   "license": "ISC",
   "dependencies": {
+    "@aws-sdk/client-ses": "^3.1158.0",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
