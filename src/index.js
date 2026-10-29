@@ -1,3 +1,4 @@
+require('dotenv').config()
 const { connectDB } = require("./config/database.js");
 const express = require("express");
 const cors = require("cors");
@@ -6,7 +7,6 @@ const profileRouter = require("./routes/profileRouter.js");
 const cookieParser = require("cookie-parser");
 const requestRouter = require("./routes/requestRouter.js");
 const userRouter = require("./routes/userRouter.js");
-require('dotenv').config()
 
 const app = express();
 app.use(express.json());
