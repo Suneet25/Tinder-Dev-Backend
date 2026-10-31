@@ -7,6 +7,7 @@ const profileRouter = require("./routes/profileRouter.js");
 const cookieParser = require("cookie-parser");
 const requestRouter = require("./routes/requestRouter.js");
 const userRouter = require("./routes/userRouter.js");
+require("./utils/cronJob.js")
 
 const app = express();
 app.use(express.json());
