@@ -7,6 +7,7 @@ const profileRouter = require("./routes/profileRouter.js");
 const cookieParser = require("cookie-parser");
 const requestRouter = require("./routes/requestRouter.js");
 const userRouter = require("./routes/userRouter.js");
+const paymentRouter = require('./routes/payment.js');
 require("./utils/cronJob.js")
 
 const app = express();
@@ -16,6 +17,7 @@ app.use(authRouter);
 app.use(profileRouter);
 app.use(requestRouter);
 app.use(userRouter);
+app.use(paymentRouter);
 app.use(cors({
    origin:"http://localhost:5173/",
    credentials:true
