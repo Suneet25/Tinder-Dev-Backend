@@ -102,7 +102,6 @@ paymentRouter.post("/payment/webhook", async (req, res) => {
 paymentRouter.get("/payment/check-premium", userAuth ,async (req, res) => {
   try {
    const {user} = req;
-
    const findUserData = await User.findOne({_id:user._id})
    
      return res.status(200).json({ msg: "Premium User Fetched successfully",isPremium:findUserData?.isPremium,membershipType:findUserData?.membershipType });
