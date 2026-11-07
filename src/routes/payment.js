@@ -105,9 +105,7 @@ paymentRouter.get("/payment/check-premium", userAuth ,async (req, res) => {
 
    const findUserData = await User.findOne({_id:user._id})
    
-
-   
-     return res.status(200).json({ msg: "Premium User Fetched successfully" });
+     return res.status(200).json({ msg: "Premium User Fetched successfully",isPremium:findUserData?.isPremium,membershipType:findUserData?.membershipType });
   } catch (error) {
     res.status(400).json({
       message: error.message,
