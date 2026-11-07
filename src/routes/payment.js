@@ -55,19 +55,17 @@ paymentRouter.post("/payment/webhook", async (req, res) => {
     console.log("Webhook Signature", webhookSignature);
 
     const isWebhookValid = validateWebhookSignature(
-      JSON.stringify(req.body),
+      req.rawBody,
       webhookSignature,
       process.env.RAZORPAY_WEBHOOK_SECRET,
     );
-    console.log("CHECK_ISSUE",JSON.stringify(req.body),webhookSignature,process.env.RAZORPAY_WEBHOOK_SECRET);
-    
     if (!isWebhookValid) {
       console.log("INvalid Webhook Signature");
       return res.status(400).json({ msg: "Webhook signature is invalid" });
     }
     console.log("Valid Webhook Signature");
 
-    const paymentDetails = req.body.paload.payment.entity;
+    const paymentDetails = req.body.payload.payment.entity;
 
     const payment = await Payment.findOne({
       orderId: paymentDetails.order_id,

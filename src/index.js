@@ -11,7 +11,14 @@ const paymentRouter = require('./routes/payment.js');
 require("./utils/cronJob.js")
 
 const app = express();
-app.use(express.json());
+app.use(
+  express.json({
+  
+    verify: (req, res, buf) => {
+      req.rawBody = buf.toString("utf8");
+    },
+  }),
+);
 app.use(cookieParser());
 app.use(authRouter);
 app.use(profileRouter);
