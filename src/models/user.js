@@ -32,6 +32,8 @@ const userSchema = new Schema(
         }
       }
     },
+    isPremium:{type:Boolean,default:false},
+      membershipType:{type:String},
     age: {type:Number,min:18},
     gender: String,
     hobbies:{type:[String],default:[]}
